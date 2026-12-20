@@ -7,20 +7,20 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { z } from "zod";
 import { ALL_TOOLS } from "../src/mcp/server.js";
 
-function describeType(t: z.ZodTypeAny): { type: string; required: boolean; def?: unknown; desc?: string } {
+function describeType(t: z.ZodType): { type: string; required: boolean; def?: unknown; desc?: string } {
   let required = true;
   let def: unknown;
   const desc = t.description;
-  let cur: z.ZodTypeAny = t;
+  let cur: z.ZodType = t;
   for (;;) {
     if (cur instanceof z.ZodOptional) {
       required = false;
-      cur = cur.unwrap();
+      cur = cur.unwrap() as z.ZodType;
     } else if (cur instanceof z.ZodDefault) {
       required = false;
-      def = cur._def.defaultValue();
-      cur = cur._def.innerType;
-    } else if (cur instanceof z.ZodEffects) cur = cur.innerType();
+      def = cur.def.defaultValue;
+      cur = cur.unwrap() as z.ZodType;
+    } else if (cur instanceof z.ZodPipe) cur = cur.in as z.ZodType;
     else break;
   }
   const d = desc ?? cur.description;
@@ -29,7 +29,7 @@ function describeType(t: z.ZodTypeAny): { type: string; required: boolean; def?:
   else if (cur instanceof z.ZodNumber) type = "number";
   else if (cur instanceof z.ZodBoolean) type = "boolean";
   else if (cur instanceof z.ZodEnum) type = (cur.options as string[]).map((o) => `\`${o}\``).join(" \\| ");
-  else if (cur instanceof z.ZodArray) type = `array of ${describeType(cur.element).type}`;
+  else if (cur instanceof z.ZodArray) type = `array of ${describeType(cur.element as z.ZodType).type}`;
   else if (cur instanceof z.ZodObject) type = `object {${Object.keys(cur.shape).join(", ")}}`;
   else if (cur instanceof z.ZodRecord) type = "object";
   else type = "any";

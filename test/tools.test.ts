@@ -27,6 +27,16 @@ describe("tool listing", () => {
     expect(send.annotations.openWorldHint).toBe(true);
     expect(r.result.tools.find((t: any) => t.name === "dashboard").annotations.readOnlyHint).toBe(true);
   });
+
+  it("publishes a JSON schema with fields and required lists for each tool", async () => {
+    const r = await rpc(app.base, token, "tools/list");
+    const create = r.result.tools.find((t: any) => t.name === "create_client");
+    expect(create.inputSchema.type).toBe("object");
+    expect(Object.keys(create.inputSchema.properties)).toContain("name");
+    expect(create.inputSchema.required).toContain("name");
+    const record = r.result.tools.find((t: any) => t.name === "create_record");
+    expect(record.inputSchema.properties.data.type).toBe("object");
+  });
 });
 
 describe("freelance workflow", () => {

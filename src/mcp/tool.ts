@@ -32,7 +32,7 @@ export interface ToolDefinition<S extends ZodRawShape = ZodRawShape> {
   destructive?: boolean;
   /** Reaches people or systems outside Invoice Ninja (emails a client, charges a card). */
   external?: boolean;
-  handler: (args: z.objectOutputType<S, z.ZodTypeAny>, ctx: ToolContext) => Promise<CallToolResult>;
+  handler: (args: z.infer<z.ZodObject<S>>, ctx: ToolContext) => Promise<CallToolResult>;
 }
 
 /** Identity helper that keeps the argument types of each tool's handler. */
