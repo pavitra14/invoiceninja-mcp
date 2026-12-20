@@ -1,0 +1,18 @@
+{
+  "name": "invoiceninja-mcp",
+  "version": "1.0.0",
+  "description": "Remote MCP server (streamable HTTP + OAuth) for a self-hosted Invoice Ninja v5",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "express": "5.3.0",
+    "zod": "3.25.76"
+  }
+}
