@@ -10,7 +10,7 @@ Thanks for helping. Bug reports, docs fixes, new tools and Invoice Ninja coverag
 
 ## Development setup
 
-Requirements: Node.js 22 (see `.nvmrc`) and npm.
+Requirements: Node.js 26 (see `.nvmrc`) and npm. CI also tests 22 and 24.
 
 ```bash
 git clone https://github.com/<you>/invoiceninja-mcp.git

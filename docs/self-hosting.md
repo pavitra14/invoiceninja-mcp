@@ -109,7 +109,7 @@ set -a; . ./.env; set +a
 npm start
 ```
 
-Node.js 20.11 or newer is required. 22 is recommended.
+Node.js 22 or newer is required. 26 (the current LTS) is recommended, and is what the Docker image uses.
 
 ## Upgrading
 
