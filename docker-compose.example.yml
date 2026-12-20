@@ -1,0 +1,16 @@
+# Runs the MCP server next to an existing Invoice Ninja.
+# 1. cp .env.example .env and fill it in
+# 2. docker compose -f docker-compose.example.yml up -d
+# 3. Put it behind your HTTPS reverse proxy (see docs/self-hosting.md).
+services:
+  invoiceninja-mcp:
+    image: ghcr.io/pavitra14/invoiceninja-mcp:latest
+    # or build from source:
+    # build: .
+    env_file: .env
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true

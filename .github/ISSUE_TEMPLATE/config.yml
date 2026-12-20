@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/pavitra14/invoiceninja-mcp/security/advisories/new
+    about: Please report security issues privately.
+  - name: Invoice Ninja itself
+    url: https://github.com/invoiceninja/invoiceninja/issues
+    about: Problems with Invoice Ninja (not this MCP server) belong there.

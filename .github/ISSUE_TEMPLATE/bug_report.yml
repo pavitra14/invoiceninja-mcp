@@ -1,0 +1,40 @@
+name: Bug report
+description: Something doesn't work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for reporting. Please don't include API tokens, passwords or client data. For security issues use Security → Report a vulnerability instead."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. ...\n2. ..."
+  - type: input
+    id: version
+    attributes:
+      label: invoiceninja-mcp version
+      description: The `version` field of /mcp/health
+    validations:
+      required: true
+  - type: input
+    id: in_version
+    attributes:
+      label: Invoice Ninja version
+  - type: dropdown
+    id: client
+    attributes:
+      label: MCP client
+      options: [Claude (web/desktop/mobile), Claude Code, MCP Inspector, Other]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines
+      render: shell
